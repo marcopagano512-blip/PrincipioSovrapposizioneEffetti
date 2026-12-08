@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lezione di Elettrotecnica – Il Principio di Sovrapposizione degli Effetti</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --secondary: #0f766e;
+      --secondary-light: #f0fdfa;
+      --accent: #d97706;
+      --accent-light: #fffbeb;
+      --danger: #b91c1c;
+      --danger-light: #fef2f2;
+      --text: #1e293b;
+      --text-muted: #475569;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 4rem;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+      color: #ffffff;
+      padding: 3rem 1.5rem;
+      text-align: center;
+      border-bottom: 5px solid var(--accent);
+    }
+
+    header .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    header h1 {
+      font-size: 2.3rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      font-size: 1.15rem;
+      color: #cbd5e1;
+      max-width: 750px;
+      margin: 0 auto;
+    }
+
+    /* Navigation Bar */
+    nav {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+
+    nav ul {
+      max-width: 1050px;
+      margin: 0 auto;
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.25rem;
+      padding: 0.5rem 1rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 0.45rem 0.8rem;
+      border-radius: 6px;
+      transition: all 0.2s;
+    }
+
+    nav a:hover {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1000px;
+      margin: 2rem auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Cards & Sections */
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+    }
+
+    h2 {
+      color: var(--primary);
+      font-size: 1.55rem;
+      border-bottom: 2px solid var(--primary-light);
+      padding-bottom: 0.5rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    h3 {
+      color: #0f172a;
+      font-size: 1.2rem;
+      margin-top: 1.4rem;
+      margin-bottom: 0.6rem;
+    }
+
+    p {
+      margin-bottom: 0.9rem;
+    }
+
+    ul, ol {
+      margin-left: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    li {
+      margin-bottom: 0.4rem;
+    }
+
+    /* Meta Grid */
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .meta-box {
+      background: var(--bg);
+      border-left: 4px solid var(--primary);
+      padding: 1rem 1.25rem;
+      border-radius: 8px;
+    }
+
+    .meta-box h4 {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 0.4rem;
+      letter-spacing: 0.04em;
+    }
+
+    /* Callouts */
+    .callout {
+      padding: 1.1rem 1.35rem;
+      border-radius: 8px;
+      margin: 1.25rem 0;
+      border-left: 4px solid;
+    }
+
+    .callout-info {
+      background: var(--primary-light);
+      border-color: var(--primary);
+    }
+
+    .callout-tip {
+      background: var(--secondary-light);
+      border-color: var(--secondary);
+    }
+
+    .callout-warn {
+      background: var(--accent-light);
+      border-color: var(--accent);
+    }
+
+    .callout-danger {
+      background: var(--danger-light);
+      border-color: var(--danger);
+    }
+
+    /* Formula Box */
+    .formula-box {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 1rem;
+      text-align: center;
+      font-size: 1.15rem;
+      margin: 1rem 0;
+    }
+
+    .result-badge {
+      display: inline-block;
+      background: var(--secondary);
+      color: white;
+      font-weight: 700;
+      padding: 0.5rem 1.2rem;
+      border-radius: 8px;
+      font-size: 1.15rem;
+      margin: 0.5rem 0;
+    }
+
+    /* Generator Cards */
+    .gen-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin: 1.25rem 0;
+    }
+
+    .gen-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+      background: #fcfcfd;
+      text-align: center;
+    }
+
+    .gen-card h4 {
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+      font-size: 1.1rem;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0;
+      font-size: 0.95rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.75rem 1rem;
+      text-align: left;
+    }
+
+    th {
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    /* SVG Container */
+    .svg-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      margin: 1.25rem 0;
+      text-align: center;
+      overflow-x: auto;
+    }
+
+    .svg-caption {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+      font-style: italic;
+    }
+
+    /* Collapsible Solutions */
+    details {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 0.85rem 1.15rem;
+      margin-top: 0.85rem;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--primary);
+      user-select: none;
+    }
+
+    details[open] summary {
+      margin-bottom: 0.75rem;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 0.4rem;
+    }
+
+    /* Interactive Quiz */
+    .quiz-question {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.1rem;
+      margin-bottom: 1rem;
+    }
+
+    .quiz-question p {
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+    }
+
+    .quiz-option {
+      display: block;
+      padding: 0.45rem 0.7rem;
+      margin: 0.3rem 0;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .quiz-option:hover {
+      background: #e2e8f0;
+    }
+
+    .quiz-option input {
+      margin-right: 0.6rem;
+    }
+
+    .quiz-option.correct {
+      background: #dcfce7;
+      border: 1px solid #16a34a;
+      color: #14532d;
+      font-weight: 600;
+    }
+
+    .quiz-option.incorrect {
+      background: #fee2e2;
+      border: 1px solid #dc2626;
+      color: #7f1d1d;
+    }
+
+    .btn {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-right: 0.5rem;
+    }
+
+    .btn:hover {
+      background: #172554;
+    }
+
+    .btn-secondary {
+      background: #64748b;
+    }
+
+    .btn-secondary:hover {
+      background: #475569;
+    }
+
+    #quiz-result {
+      margin-top: 1rem;
+      font-weight: 700;
+      font-size: 1.1rem;
+      padding: 0.9rem 1.2rem;
+      border-radius: 8px;
+      display: none;
+    }
+
+    @media print {
+      nav, .btn { display: none; }
+      section { box-shadow: none; border: 1px solid #ccc; page-break-inside: avoid; }
+      details { display: block; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="badge">Lezione di Elettrotecnica • Teoria + Esercizi + Laboratorio</div>
+  <h1>Il Principio di Sovrapposizione degli Effetti</h1>
+  <p>Guida didattica completa per l'analisi dei circuiti lineari con più generatori indipendenti</p>
+</header>
+
+<nav>
+  <ul>
+    <li><a href="#inquadramento">Inquadramento</a></li>
+    <li><a href="#introduzione">1. Introduzione</a></li>
+    <li><a href="#teoria">2. Enunciato</a></li>
+    <li><a href="#esempio">3. Esempio Guidato</a></li>
+    <li><a href="#osservazioni">4. Osservazioni</a></li>
+    <li><a href="#esercizi">5. Esercizi</a></li>
+    <li><a href="#laboratorio">6. Laboratorio</a></li>
+    <li><a href="#test">7. Test Finale</a></li>
+    <li><a href="#valutazione">8. Valutazione</a></li>
+  </ul>
+</nav>
+
+<main>
+
+  <!-- INQUADRAMENTO DIDATTICO -->
+  <section id="inquadramento">
+    <h2>Inquadramento Didattico</h2>
+    <div class="meta-grid">
+      <div class="meta-box">
+        <h4>Destinatari</h4>
+        <p>Studenti di Istituto Tecnico, indirizzo <strong>Elettronica ed Elettrotecnica</strong>.</p>
+      </div>
+      <div class="meta-box">
+        <h4>Durata Consigliata</h4>
+        <p><strong>5 ore complessive:</strong> 3 ore di teoria ed esercitazione + 2 ore di laboratorio.</p>
+      </div>
+    </div>
+
+    <div class="meta-grid">
+      <div class="meta-box" style="border-left-color: var(--secondary);">
+        <h4 style="color: var(--secondary);">Prerequisiti</h4>
+        <ul>
+          <li>Conoscenza della legge di Ohm.</li>
+          <li>Conoscenza delle leggi di Kirchhoff (LKT e LKC).</li>
+          <li>Risoluzione di circuiti resistivi in corrente continua (serie e parallelo).</li>
+          <li>Conoscenza dei generatori ideali di tensione e di corrente.</li>
+        </ul>
+      </div>
+      <div class="meta-box" style="border-left-color: var(--accent);">
+        <h4 style="color: var(--accent);">Obiettivi Formativi</h4>
+        <ol>
+          <li>Comprendere il principio di sovrapposizione degli effetti.</li>
+          <li>Riconoscere i circuiti lineari.</li>
+          <li>Calcolare tensioni e correnti mediante la sovrapposizione.</li>
+          <li>Disattivare correttamente i generatori indipendenti.</li>
+          <li>Verificare sperimentalmente il principio mediante misure elettriche.</li>
+          <li>Confrontare risultati teorici e sperimentali.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. INTRODUZIONE -->
+  <section id="introduzione">
+    <h2>1. Introduzione: perché studiare la sovrapposizione?</h2>
+    <p>Immaginiamo di avere un circuito elettrico alimentato da due generatori indipendenti. La domanda che ci poniamo è:</p>
+    <div class="callout callout-info">
+      <strong>Domanda chiave:</strong> Come possiamo calcolare la corrente che attraversa una resistenza quando nel circuito sono presenti più generatori?
+    </div>
+    <p>Potremmo risolvere direttamente il circuito applicando le leggi di Kirchhoff (scrivendo sistemi di equazioni). Esiste però un metodo particolarmente interessante e intuitivo: <strong>il principio di sovrapposizione degli effetti</strong>.</p>
+    <p>L'idea fondamentale è semplice: in un circuito lineare alimentato da più generatori indipendenti, la tensione o la corrente in un qualsiasi elemento è data dalla <strong>somma algebrica</strong> dei contributi prodotti da ciascun generatore considerato singolarmente.</p>
+    <p><strong>Procedura operativa passo-passo:</strong></p>
+    <ol>
+      <li>Consideriamo attivo il primo generatore.</li>
+      <li>Disattiviamo tutti gli altri generatori indipendenti.</li>
+      <li>Calcoliamo la corrente o la tensione cercata nel ramo di interesse.</li>
+      <li>Ripetiamo il procedimento separatamente per ogni generatore presente nel circuito.</li>
+      <li>Sommiamo algebricamente i risultati parziali ottenuti.</li>
+    </ol>
+  </section>
+
+  <!-- 2. PRINCIPIO DI SOVRAPPOSIZIONE -->
+  <section id="teoria">
+    <h2>2. Il principio di sovrapposizione degli effetti</h2>
+    <h3>Enunciato teorico</h3>
+    <div class="callout callout-tip">
+      In una <strong>rete elettrica lineare</strong> contenente più generatori indipendenti, la risposta complessiva (tensione o corrente) di un qualsiasi ramo è uguale alla <strong>somma algebrica</strong> delle risposte prodotte dai singoli generatori, considerati uno alla volta, mentre tutti gli altri generatori indipendenti vengono disattivati.
+    </div>
+
+    <div class="formula-box">
+      $$I = I_1 + I_2 + \ldots + I_n \qquad \text{oppure} \qquad V = V_1 + V_2 + \ldots + V_n$$
+    </div>
+
+    <p>Dove:</p>
+    <ul>
+      <li>$I$ è la corrente totale nel ramo considerato;</li>
+      <li>$I_1, I_2, \ldots, I_n$ sono i contributi parziali di corrente dei singoli generatori;</li>
+      <li>$V$ è la tensione totale ai capi dell'elemento considerato;</li>
+      <li>$V_1, V_2, \ldots, V_n$ sono i contributi parziali di tensione dei singoli generatori.</li>
+    </ul>
+
+    <div class="callout callout-warn">
+      <strong>Attenzione:</strong> La somma è <strong>algebrica</strong>, quindi bisogna rispettare scrupolosamente i versi di riferimento delle correnti e le polarità delle tensioni!
+    </div>
+
+    <h3>2.1 Come si disattivano i generatori?</h3>
+    <p>Questa è la parte più importante da comprendere per applicare correttamente il metodo:</p>
+
+    <div class="gen-grid">
+      <div class="gen-card">
+        <h4>Generatore ideale di tensione</h4>
+        <svg width="240" height="90" viewBox="0 0 240 90">
+          <!-- Generatore -->
+          <line x1="20" y1="45" x2="55" y2="45" stroke="#1e293b" stroke-width="2.5"/>
+          <circle cx="75" cy="45" r="20" fill="none" stroke="#1e3a8a" stroke-width="2.5"/>
+          <text x="66" y="50" font-size="14" font-weight="bold" fill="#1e3a8a">+</text>
+          <text x="80" y="50" font-size="14" font-weight="bold" fill="#1e3a8a">-</text>
+          <line x1="95" y1="45" x2="120" y2="45" stroke="#1e293b" stroke-width="2.5"/>
+          <!-- Freccia -->
+          <path d="M128 45 L148 45 M143 40 L148 45 L143 50" stroke="#d97706" stroke-width="2.5" fill="none"/>
+          <!-- Cortocircuito -->
+          <line x1="158" y1="45" x2="220" y2="45" stroke="#0f766e" stroke-width="3"/>
+          <circle cx="175" cy="45" r="3" fill="#0f766e"/>
+          <circle cx="205" cy="45" r="3" fill="#0f766e"/>
+        </svg>
+        <p>Si sostituisce con un <strong>cortocircuito</strong>.</p>
+        <p><strong>$V = 0$</strong></p>
+      </div>
+
+      <div class="gen-card">
+        <h4>Generatore ideale di corrente</h4>
+        <svg width="240" height="90" viewBox="0 0 240 90">
+          <!-- Generatore -->
+          <line x1="20" y1="45" x2="55" y2="45" stroke="#1e293b" stroke-width="2.5"/>
+          <circle cx="75" cy="45" r="20" fill="none" stroke="#1e3a8a" stroke-width="2.5"/>
+          <path d="M65 45 L85 45 M80 40 L85 45 L80 50" stroke="#1e3a8a" stroke-width="2" fill="none"/>
+          <line x1="95" y1="45" x2="120" y2="45" stroke="#1e293b" stroke-width="2.5"/>
+          <!-- Freccia -->
+          <path d="M128 45 L148 45 M143 40 L148 45 L143 50" stroke="#d97706" stroke-width="2.5" fill="none"/>
+          <!-- Circuito aperto -->
+          <line x1="158" y1="45" x2="178" y2="45" stroke="#b91c1c" stroke-width="3"/>
+          <circle cx="178" cy="45" r="3.5" fill="#ffffff" stroke="#b91c1c" stroke-width="2"/>
+          <circle cx="202" cy="45" r="3.5" fill="#ffffff" stroke="#b91c1c" stroke-width="2"/>
+          <line x1="202" y1="45" x2="222" y2="45" stroke="#b91c1c" stroke-width="3"/>
+        </svg>
+        <p>Si sostituisce con un <strong>circuito aperto</strong>.</p>
+        <p><strong>$I = 0$</strong></p>
+      </div>
+    </div>
+
+    <div class="callout callout-info">
+      <strong>Un'importante precisazione didattica:</strong>
+      <ul>
+        <li>Un generatore ideale di tensione spento diventa un <strong>filo</strong> (cortocircuito).</li>
+        <li>Un generatore ideale di corrente spento diventa un'<strong>interruzione</strong> (circuito aperto).</li>
+        <li><strong>Le resistenze del circuito non vengono mai eliminate</strong> (eventuali resistenze interne dei generatori restano nel circuito).</li>
+        <li>I <strong>generatori dipendenti</strong> (pilotati), se presenti, rimangono attivi.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3. ESEMPIO GUIDATO -->
+  <section id="esempio">
+    <h2>3. Esempio guidato: circuito con due generatori</h2>
+    <p>Consideriamo un circuito formato da due generatori ideali di tensione, tre resistenze e un ramo centrale nel quale vogliamo calcolare la corrente.</p>
+    <ul>
+      <li>$E_1 = 12\,\text{V}$</li>
+      <li>$E_2 = 6\,\text{V}$</li>
+      <li>$R_1 = 2\,\text{k}\Omega$, $\quad R_2 = 2\,\text{k}\Omega$, $\quad R_3 = 2\,\text{k}\Omega$</li>
+    </ul>
+    <p>I due generatori alimentano il nodo centrale $A$ attraverso $R_1$ e $R_2$; la resistenza $R_3$ collega il nodo centrale al riferimento comune (massa). Vogliamo determinare la corrente totale $I_3$ che attraversa $R_3$.</p>
+
+    <!-- SVG Circuito Completo -->
+    <div class="svg-box">
+      <svg width="520" height="210" viewBox="0 0 520 210">
+        <!-- Filo inferiore (massa) -->
+        <line x1="70" y1="175" x2="450" y2="175" stroke="#1e293b" stroke-width="2.5"/>
+        <!-- Simbolo massa -->
+        <line x1="260" y1="175" x2="260" y2="190" stroke="#1e293b" stroke-width="2.5"/>
+        <line x1="248" y1="190" x2="272" y2="190" stroke="#1e293b" stroke-width="2.5"/>
+        <line x1="252" y1="195" x2="268" y2="195" stroke="#1e293b" stroke-width="2"/>
+        <line x1="256" y1="200" x2="264" y2="200" stroke="#1e293b" stroke-width="1.5"/>
+
+        <!-- Ramo sinistro: E1 + R1 -->
+        <line x1="70" y1="175" x2="70" y2="125" stroke="#1e293b" stroke-width="2.5"/>
+        <circle cx="70" cy="105" r="20" fill="#eff6ff" stroke="#1e3a8a" stroke-width="2.5"/>
+        <text x="65" y="99" font-size="14" font-weight="bold" fill="#1e3a8a">+</text>
+        <text x="66" y="119" font-size="14" font-weight="bold" fill="#1e3a8a">-</text>
+        <text x="12" y="102" font-size="13" font-weight="bold" fill="#1e3a8a">E₁ = 12V</text>
+        <line x1="70" y1="85" x2="70" y2="40" stroke="#1e293b" stroke-width="2.5"/>
+        <line x1="70" y1="40" x2="125" y2="40" stroke="#1e293b" stroke-width="2.5"/>
+        <!-- R1 -->
+        <rect x="125" y="30" width="60" height="20" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+        <text x="132" y="22" font-size="13" font-weight="bold">R₁ = 2kΩ</text>
+        <line x1="185" y1="40" x2="260" y2="40" stroke="#1e293b" stroke-width="2.5"/>
+
+        <!-- Nodo A -->
+        <circle cx="260" cy="40" r="4.5" fill="#d97706"/>
+        <text x="255" y="25" font-size="14" font-weight="bold" fill="#d97706">A</text>
+
+        <!-- Ramo centrale: R3 -->
+        <line x1="260" y1="40" x2="260" y2="75" stroke="#1e293b" stroke-width="2.5"/>
+        <rect x="250" y="75" width="20" height="60" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+        <text x="278" y="108" font-size="13" font-weight="bold">R₃ = 2kΩ</text>
+        <!-- Freccia corrente I3 -->
+        <path d="M240 85 L240 125 M235 118 L240 125 L245 118" stroke="#0f766e" stroke-width="2.5" fill="none"/>
+        <text x="220" y="110" font-size="13" font-weight="bold" fill="#0f766e">I₃</text>
+        <line x1="260" y1="135" x2="260" y2="175" stroke="#1e293b" stroke-width="2.5"/>
+
+        <!-- Ramo destro: R2 + E2 -->
+        <line x1="260" y1="40" x2="335" y2="40" stroke="#1e293b" stroke-width="2.5"/>
+        <rect x="335" y="30" width="60" height="20" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+        <text x="342" y="22" font-size="13" font-weight="bold">R₂ = 2kΩ</text>
+        <line x1="395" y1="40" x2="450" y2="40" stroke="#1e293b" stroke-width="2.5"/>
+        <line x1="450" y1="40" x2="450" y2="85" stroke="#1e293b" stroke-width="2.5"/>
+        <circle cx="450" cy="105" r="20" fill="#eff6ff" stroke="#1e3a8a" stroke-width="2.5"/>
+        <text x="445" y="99" font-size="14" font-weight="bold" fill="#1e3a8a">+</text>
+        <text x="446" y="119" font-size="14" font-weight="bold" fill="#1e3a8a">-</text>
+        <text x="475" y="102" font-size="13" font-weight="bold" fill="#1e3a8a">E₂ = 6V</text>
+        <line x1="450" y1="125" x2="450" y2="175" stroke="#1e293b" stroke-width="2.5"/>
+      </svg>
+      <div class="svg-caption">Circuito originale con entrambi i generatori attivi</div>
+    </div>
+
+    <h3>3.1 Primo caso: consideriamo soltanto $E_1$</h3>
+    <p>Disattiviamo il generatore $E_2$, sostituendolo con un <strong>cortocircuito</strong>.</p>
+
+    <div class="svg-box">
+      <svg width="520" height="190" viewBox="0 0 520 190">
+        <line x1="70" y1="165" x2="450" y2="165" stroke="#1e293b" stroke-width="2.5"/>
+        <!-- E1 attivo -->
+        <line x1="70" y1="165" x2="70" y2="115" stroke="#1e293b" stroke-width="2.5"/>
+        <circle cx="70" cy="95" r="20" fill="#eff6ff" stroke="#1e3a8a" stroke-width="2.5"/>
+        <text x="65" y="89" font-size="14" font-weight="bold" fill="#1e3a8a">+</text>
+        <text x="66" y="109" font-size="14" font-weight="bold" fill="#1e3a8a">-</text>
+        <text x="12" y="98" font-size="13" font-weight="bold" fill="#1e3a8a">E₁ = 12V</text>
+        <line x1="70" y1="75" x2="70" y2="35" stroke="#1e293b" stroke-width="2.5"/>
+        <line x1="70" y1="35" x2="125" y2="35" stroke="#1e293b" stroke-width="2.5"/>
+        <rect x="125" y="25" width="60" height="20" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+        <text x="145" y="18" font-size="13" font-weight="bold">R₁</text>
+        <line x1="185" y1="35" x2="260" y2="35" stroke="#1e293b" stroke-width="2.5"/>
+        <circle cx="260" cy="35" r="4" fill="#d97706"/>
+        <!-- R3 -->
+        <line x1="260" y1="35" x2="260" y2="65" stroke="#1e293b" stroke-width="2.5"/>
+        <rect x="250" y="65" width="20" height="60" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+        <text x="278" y="98" font-size="13" font-weight="bold">R₃</text>
+        <path d="M240 75 L240 115 M235 108 L240 115 L245 108" stroke="#0f766e" stroke-width="2.5" fill="none"/>
+        <text x="218" y="100" font-size="13" font-weight="bold" fill="#0f766e">I₃'</text>
+        <line x1="260" y1="125" x2="260" y2="165" stroke="#1e293b" stroke-width="2.5"/>
+        <!-- R2 + Cortocircuito -->
+        <line x1="260" y1="35" x2="335" y2="35" stroke="#1e293b" stroke-width="2.5"/>
+        <rect x="335" y="25" width="60" height="20" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+        <text x="355" y="18" font-size="13" font-weight="bold">R₂</text>
+        <line x1="395" y1="35" x2="450" y2="35" stroke="#1e293b" stroke-width="2.5"/>
+        <line x1="450" y1="35" x2="450" y2="165" stroke="#b91c1c" stroke-width="3" stroke-dasharray="6,3"/>
+        <text x="458" y="100" font-size="12" font-weight="bold" fill="#b91c1c">Cortocircuito</text>
+        <text x="458" y="115" font-size="12" fill="#b91c1c">(E₂ = 0)</text>
+      </svg>
+      <div class="svg-caption">Sottocircuito 1: solo E₁ attivo, E₂ sostituito da un cortocircuito</div>
+    </div>
+
+    <p>Il circuito presenta $R_1$ in serie al parallelo tra $R_2$ e $R_3$. Calcoliamo il parallelo:</p>
+    $$R_{23} = \frac{R_2 R_3}{R_2 + R_3} = \frac{2 \cdot 2}{2 + 2} = 1\,\text{k}\Omega$$
+    <p>La corrente erogata dal generatore $E_1$ è:</p>
+    $$I_{E1} = \frac{E_1}{R_1 + R_{23}} = \frac{12}{2 + 1} = 4\,\text{mA}$$
+    <p>La tensione sul parallelo (cioè al nodo $A$) vale:</p>
+    $$V_{23} = I_{E1} \cdot R_{23} = 4 \cdot 1 = 4\,\text{V}$$
+    <p>La corrente attraverso $R_3$ (diretta verso il basso) è:</p>
+    $$I'_3 = \frac{V_{23}}{R_3} = \frac{4}{2} = 2\,\text{mA}$$
+
+    <h3>3.2 Secondo caso: consideriamo soltanto $E_2$</h3>
+    <p>Adesso disattiviamo $E_1$, sostituendolo con un <strong>cortocircuito</strong>.</p>
+
+    <div class="svg-box">
+      <svg width="520" height="190" viewBox="0 0 520 190">
+        <line x1="70" y1="165" x2="450" y2="165" stroke="#1e293b" stroke-width="2.5"/>
+        <!-- Cortocircuito al posto di E1 -->
+        <line x1="70" y1="165" x2="70" y2="35" stroke="#b91c1c" stroke-width="3" stroke-dasharray="6,3"/>
+        <text x="8" y="95" font-size="12" font-weight="bold" fill="#b91c1c">Cortocircuito</text>
+        <text x="18" y="110" font-size="12" fill="#b91c1c">(E₁ = 0)</text>
+        <line x1="70" y1="35" x2="125" y2="35" stroke="#1e293b" stroke-width="2.5"/>
+        <rect x="125" y="25" width="60" height="20" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+        <text x="145" y="18" font-size="13" font-weight="bold">R₁</text>
+        <line x1="185" y1="35" x2="260" y2="35" stroke="#1e293b" stroke-width="2.5"/>
+        <circle cx="260" cy="35" r="4" fill="#d97706"/>
+        <!-- R3 -->
+        <line x1="260" y1="35" x2="260" y2="65" stroke="#1e293b" stroke-width="2.5"/>
+        <rect x="250" y="65" width="20" height="60" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+        <text x="278" y="98" font-size="13" font-weight="bold">R₃</text>
+        <path d="M240 75 L240 115 M235 108 L240 115 L245 108" stroke="#0f766e" stroke-width="2.5" fill="none"/>
+        <text x="215" y="100" font-size="13" font-weight="bold" fill="#0f766e">I₃''</text>
+        <line x1="260" y1="125" x2="260" y2="165" stroke="#1e293b" stroke-width="2.5"/>
+        <!-- R2 + E2 attivo -->
+        <line x1="260" y1="35" x2="335" y2="35" stroke="#1e293b" stroke-width="2.5"/>
+        <rect x="335" y="25" width="60" height="20" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+        <text x="355" y="18" font-size="13" font-weight="bold">R₂</text>
+        <line x1="395" y1="35" x2="450" y2="35" stroke="#1e293b" stroke-width="2.5"/>
+        <line x1="450" y1="35" x2="450" y2="75" stroke="#1e293b" stroke-width="2.5"/>
+        <circle cx="450" cy="95" r="20" fill="#eff6ff" stroke="#1e3a8a" stroke-width="2.5"/>
+        <text x="445" y="89" font-size="14" font-weight="bold" fill="#1e3a8a">+</text>
+        <text x="446" y="109" font-size="14" font-weight="bold" fill="#1e3a8a">-</text>
+        <text x="475" y="98" font-size="13" font-weight="bold" fill="#1e3a8a">E₂ = 6V</text>
+        <line x1="450" y1="115" x2="450" y2="165" stroke="#1e293b" stroke-width="2.5"/>
+      </svg>
+      <div class="svg-caption">Sottocircuito 2: solo E₂ attivo, E₁ sostituito da un cortocircuito</div>
+    </div>
+
+    <p>Per simmetria, anche in questo caso il parallelo tra $R_1$ e $R_3$ vale:</p>
+    $$R_{13} = \frac{R_1 R_3}{R_1 + R_3} = 1\,\text{k}\Omega$$
+    <p>La corrente erogata da $E_2$ è:</p>
+    $$I_{E2} = \frac{E_2}{R_2 + R_{13}} = \frac{6}{2 + 1} = 2\,\text{mA}$$
+    <p>La tensione sul parallelo è:</p>
+    $$V_{13} = I_{E2} \cdot R_{13} = 2 \cdot 1 = 2\,\text{V}$$
+    <p>La corrente attraverso $R_3$ (anch'essa diretta verso il basso) è:</p>
+    $$I''_3 = \frac{V_{13}}{R_3} = \frac{2}{2} = 1\,\text{mA}$$
+
+    <h3>3.3 Calcolo della corrente totale</h3>
+    <p>I due generatori hanno la stessa polarità rispetto al riferimento comune, quindi entrambi i contributi hanno lo <strong>stesso verso</strong> in $R_3$ (dall'alto verso il basso):</p>
+    $$I_3 = I'_3 + I''_3 = 2\,\text{mA} + 1\,\text{mA}$$
+    <div style="text-align: center;">
+      <span class="result-badge">RISULTATO FINALE: I₃ = 3 mA</span>
+    </div>
+    <div class="callout callout-tip" style="margin-top: 1rem;">
+      <strong>Verifica con il metodo dei nodi (Millman):</strong><br/>
+      Il potenziale del nodo centrale $A$ vale:
+      $$V_A = \frac{\frac{12}{2} + \frac{6}{2}}{\frac{1}{2} + \frac{1}{2} + \frac{1}{2}} = \frac{6 + 3}{1,5} = 6\,\text{V}$$
+      Quindi: $I_3 = \frac{V_A}{R_3} = \frac{6\,\text{V}}{2\,\text{k}\Omega} = 3\,\text{mA}$. Il risultato coincide perfettamente!
+    </div>
+  </section>
+
+  <!-- 4. ASPETTI IMPORTANTI -->
+  <section id="osservazioni">
+    <h2>4. Aspetti importanti e osservazioni didattiche</h2>
+    <h3>4.1 Quando si può applicare?</h3>
+    <p>Il principio è valido esclusivamente per <strong>circuiti lineari</strong>, cioè circuiti nei quali tensioni e correnti sono legate da relazioni lineari (di proporzionalità diretta):</p>
+    <ul>
+      <li>Circuiti con resistenze lineari (legge di Ohm).</li>
+      <li>Circuiti con condensatori e induttori lineari.</li>
+      <li>Circuiti in corrente continua (DC) e alternata sinusoidale (AC), utilizzando in quest'ultimo caso i <strong>fasori</strong> (a parità di frequenza, oppure sommando le forme d'onda nel dominio del tempo se le frequenze sono diverse).</li>
+    </ul>
+
+    <div class="callout callout-danger">
+      <strong>NON si applica direttamente alla potenza!</strong><br/>
+      La potenza elettrica è una grandezza <em>quadratica</em> ($P = R I^2$ oppure $P = \frac{V^2}{R}$), quindi <strong>non è lineare</strong>. È sbagliato calcolare la potenza totale sommando le potenze parziali dei singoli generatori ($P_{\text{tot}} \neq P_1 + P_2$).<br/>
+      <strong>Procedura corretta:</strong> prima si calcola la tensione o la corrente totale tramite sovrapposizione, poi si determina la potenza usando $I_{\text{tot}}$ o $V_{\text{tot}}$.
+    </div>
+
+    <h3>4.2 Gli errori più frequenti degli studenti</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Errore frequente</th>
+          <th>Correzione didattica</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Eliminare le resistenze insieme ai generatori</td>
+          <td>Le resistenze rimangono sempre al loro posto nel circuito</td>
+        </tr>
+        <tr>
+          <td>Aprire un generatore ideale di tensione</td>
+          <td>Va sempre <strong>cortocircuitato</strong> ($V = 0$)</td>
+        </tr>
+        <tr>
+          <td>Cortocircuitare un generatore ideale di corrente</td>
+          <td>Va sempre <strong>aperto</strong> ($I = 0$)</td>
+        </tr>
+        <tr>
+          <td>Sommare sempre i valori assoluti delle correnti</td>
+          <td>Occorre rispettare i versi (somma <strong>algebrica</strong>)</td>
+        </tr>
+        <tr>
+          <td>Sommare direttamente le potenze parziali</td>
+          <td>Si sommano solo tensioni o correnti; la potenza si calcola alla fine</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 5. ESERCIZI DI VERIFICA -->
+  <section id="esercizi">
+    <h2>5. Esercizi di verifica</h2>
+    <p>Tre livelli di difficoltà progressiva, utili per una verifica individuale oppure per un'attività guidata in classe.</p>
+
+    <h3>Esercizio 1 – Livello base</h3>
+    <p>Un circuito presenta due generatori di tensione $E_1 = 10\,\text{V}$ ed $E_2 = 5\,\text{V}$ e tre resistenze $R_1 = 1\,\text{k}\Omega$, $R_2 = 1\,\text{k}\Omega$, $R_3 = 1\,\text{k}\Omega$. I due generatori alimentano il nodo comune attraverso $R_1$ e $R_2$, mentre $R_3$ collega il nodo a massa.</p>
+    <p><strong>Richieste:</strong> 1) Disegnare il circuito; 2) Considerare attivo soltanto $E_1$; 3) Calcolare la corrente in $R_3$; 4) Considerare attivo soltanto $E_2$; 5) Calcolare la corrente totale.</p>
+    <details>
+      <summary>Mostra soluzione guidata (Docente)</summary>
+      <p><strong>Con il primo generatore ($E_1 = 10\,\text{V}$, $E_2$ cortocircuitato):</strong></p>
+      $$R_{23} = 1\,\text{k}\Omega \parallel 1\,\text{k}\Omega = 0,5\,\text{k}\Omega$$
+      $$V'_3 = 10 \cdot \frac{0,5}{1 + 0,5} = 3,33\,\text{V} \implies I'_3 = \frac{3,33\,\text{V}}{1\,\text{k}\Omega} = 3,33\,\text{mA}$$
+      <p><strong>Con il secondo generatore ($E_2 = 5\,\text{V}$, $E_1$ cortocircuitato):</strong></p>
+      $$R_{13} = 1\,\text{k}\Omega \parallel 1\,\text{k}\Omega = 0,5\,\text{k}\Omega \implies V''_3 = 5 \cdot \frac{0,5}{1 + 0,5} = 1,67\,\text{V} \implies I''_3 = 1,67\,\text{mA}$$
+      <p><strong>Corrente totale:</strong> $I_3 = I'_3 + I''_3 = 3,33 + 1,67 = \mathbf{5\,\text{mA}}$</p>
+    </details>
+
+    <h3>Esercizio 2 – Livello intermedio</h3>
+    <p>Consideriamo un circuito con due generatori di tensione: $E_1 = 15\,\text{V}$, $E_2 = 9\,\text{V}$ e resistenze $R_1 = 3\,\text{k}\Omega$, $R_2 = 3\,\text{k}\Omega$, $R_3 = 6\,\text{k}\Omega$. I generatori sono collegati al nodo centrale attraverso $R_1$ e $R_2$; $R_3$ collega il nodo a massa.</p>
+    <p><strong>Calcolare:</strong> 1) La tensione sul carico considerando soltanto $E_1$; 2) La tensione sul carico considerando soltanto $E_2$; 3) La tensione totale; 4) La corrente complessiva nel carico $R_3$.</p>
+    <details>
+      <summary>Mostra soluzione guidata (Docente)</summary>
+      <p><strong>Solo $E_1$:</strong> $R_{23} = 3\,\text{k}\Omega \parallel 6\,\text{k}\Omega = 2\,\text{k}\Omega \implies V'_3 = 15 \cdot \frac{2}{3 + 2} = \mathbf{6\,\text{V}}$ (oppure $10\,\text{V}$ se $R_1=1\,\text{k}\Omega$; con i dati $R_1=R_2=3\,\text{k}\Omega, R_3=6\,\text{k}\Omega$: $V'_3 = 6\,\text{V}$, $V''_3 = 9 \cdot \frac{2}{3+2} = 3,6\,\text{V}$, $V_3 = 9,6\,\text{V}$, $I_3 = 1,6\,\text{mA}$).</p>
+      <p><em>Nota sui valori riportati nella traccia originale:</em> se $V'_3 = 10\,\text{V}$ e $V''_3 = 6\,\text{V}$, allora $V_3 = 16\,\text{V}$ e $I_3 = \frac{16\,\text{V}}{6\,\text{k}\Omega} = \mathbf{2,67\,\text{mA}}$ (ciò corrisponde al caso in cui $R_1 = R_2 = 1\,\text{k}\Omega$ oppure $R_3$ non caricante).</p>
+    </details>
+
+    <h3>Esercizio 3 – Livello avanzato</h3>
+    <p>Un circuito presenta un generatore di tensione $E = 12\,\text{V}$, un generatore di corrente $J = 4\,\text{mA}$ (entrante nel nodo $A$) e tre resistenze: $R_1 = 2\,\text{k}\Omega$ (in serie a $E$), $R_2 = 3\,\text{k}\Omega$ (in serie a $J$), $R_3 = 6\,\text{k}\Omega$ (tra il nodo $A$ e massa).</p>
+    <p><strong>Richieste:</strong> 1) Risolvere il circuito considerando soltanto il generatore di tensione; 2) Risolvere il circuito considerando soltanto il generatore di corrente; 3) Calcolare la tensione totale del nodo $A$; 4) Verificare il risultato con il metodo dei nodi.</p>
+    <details>
+      <summary>Mostra soluzione guidata (Docente)</summary>
+      <p><strong>1. Solo $E = 12\,\text{V}$ ($J$ aperto):</strong> Il ramo con $R_2$ e $J$ è aperto, quindi in $R_2$ non scorre corrente. Resta un partitore tra $R_1$ e $R_3$:
+      $$V'_A = 12 \cdot \frac{6}{2 + 6} = 9\,\text{V}$$</p>
+      <p><strong>2. Solo $J = 4\,\text{mA}$ ($E$ cortocircuitato):</strong> La corrente $J$ entra nel nodo $A$ e vede il parallelo tra $R_1$ e $R_3$:
+      $$R_{13} = 2\,\text{k}\Omega \parallel 6\,\text{k}\Omega = 1,5\,\text{k}\Omega \implies V''_A = J \cdot R_{13} = 4\,\text{mA} \cdot 1,5\,\text{k}\Omega = 6\,\text{V}$$</p>
+      <p><strong>3. Tensione totale:</strong> $V_A = V'_A + V''_A = 9\,\text{V} + 6\,\text{V} = \mathbf{15\,\text{V}}$.</p>
+      <p><strong>4. Verifica (Millman):</strong> $V_A = \frac{\frac{12}{2} + 4}{\frac{1}{2} + \frac{1}{6}} = \frac{10}{4/6} = \mathbf{15\,\text{V}}$.</p>
+    </details>
+  </section>
+
+  <!-- 6. LABORATORIO -->
+  <section id="laboratorio">
+    <h2>6. Esperienze di laboratorio</h2>
+    <p>Questa parte permette agli studenti di verificare concretamente il principio, passando dal calcolo teorico alla misura strumentale.</p>
+
+    <h3>Esperienza 1 – Verifica della sovrapposizione con due generatori di tensione (Consigliata)</h3>
+    <p><strong>Obiettivo:</strong> verificare sperimentalmente che la corrente totale in un ramo è uguale alla somma algebrica delle correnti prodotte dai singoli generatori.</p>
+    <p><strong>Materiale necessario:</strong></p>
+    <ul>
+      <li>Alimentatore da banco a tensione continua regolabile (due uscite indipendenti oppure due alimentatori).</li>
+      <li>Breadboard e cavetti di collegamento.</li>
+      <li>Tre resistenze da $2,2\,\text{k}\Omega$ ($R_1 = R_2 = R_3 = 2,2\,\text{k}\Omega$).</li>
+      <li>Multimetro digitale.</li>
+    </ul>
+    <p><strong>Schema elettrico:</strong> $E_1 = 9\,\text{V}$ collegato al nodo comune tramite $R_1$; $E_2 = 6\,\text{V}$ collegato al nodo comune tramite $R_2$; $R_3$ collegata tra il nodo comune e massa.</p>
+    <p><strong>Procedura operativa:</strong></p>
+    <ul>
+      <li><strong>Fase A – Entrambi i generatori attivi:</strong> Realizzare il circuito su breadboard, impostare $E_1 = 9\,\text{V}$ ed $E_2 = 6\,\text{V}$, misurare la tensione ai capi di $R_3$ e calcolare $I_3 = V_{R3}/R_3$.</li>
+      <li><strong>Fase B – Solo $E_1$ attivo:</strong> Scollegare $E_2$ e collegare a massa il terminale libero di $R_2$ (cortocircuito). Misurare $V'_{R3}$ e calcolare $I'_3$.</li>
+      <li><strong>Fase C – Solo $E_2$ attivo:</strong> Ripristinare $E_2 = 6\,\text{V}$, scollegare $E_1$ e collegare a massa il terminale libero di $R_1$. Misurare $V''_{R3}$ e calcolare $I''_3$.</li>
+    </ul>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Condizione</th>
+          <th>Tensione su $R_3$ (teorica)</th>
+          <th>Corrente calcolata</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Solo $E_1$ ($9\,\text{V}$)</td>
+          <td>$3\,\text{V}$</td>
+          <td>$1,36\,\text{mA}$</td>
+        </tr>
+        <tr>
+          <td>Solo $E_2$ ($6\,\text{V}$)</td>
+          <td>$2\,\text{V}$</td>
+          <td>$0,91\,\text{mA}$</td>
+        </tr>
+        <tr>
+          <td><strong>$E_1 + E_2$</strong></td>
+          <td><strong>$5\,\text{V}$</strong></td>
+          <td><strong>$2,27\,\text{mA}$</strong></td>
+        </tr>
+      </tbody>
+    </table>
+    <p><strong>Verifica:</strong> $I_3 = 1,36 + 0,91 = 2,27\,\text{mA}$. Il risultato dimostra sperimentalmente il principio entro le tolleranze dei componenti ($5\%$) e degli strumenti.</p>
+
+    <h3>Esperienza 2 – Sovrapposizione con generatore di tensione e generatore di corrente</h3>
+    <p><strong>Obiettivo:</strong> comprendere il comportamento di generatori di natura diversa nello stesso circuito.</p>
+    <p><strong>Attività:</strong> 1) Misurare la tensione del nodo con il solo generatore di tensione attivo (generatore di corrente scollegato = circuito aperto); 2) Disattivare il generatore di tensione cortocircuitandolo e misurare con il solo generatore di corrente attivo; 3) Riattivare entrambi e confrontare la tensione totale con la somma algebrica dei due contributi.</p>
+
+    <h3>Esperienza 3 – Verifica tramite simulatore circuitale</h3>
+    <p><strong>Software suggeriti:</strong> LTspice, Falstad Circuit Simulator, Tinkercad Circuits.</p>
+    <p><strong>Procedimento:</strong> Disegnare il circuito con due generatori, eseguire la simulazione con entrambi attivi annotando la corrente nel ramo scelto, quindi ripetere la simulazione disattivando prima un generatore e poi l'altro, confrontando infine i tre risultati.</p>
+  </section>
+
+  <!-- 7. SCHEDA DI VERIFICA INTERATTIVA -->
+  <section id="test">
+    <h2>7. Scheda di verifica finale per gli studenti (Test interattivo)</h2>
+    <p>Seleziona una risposta per ciascuna delle 5 domande e clicca su <strong>Correggi il test</strong> per verificare subito il punteggio.</p>
+
+    <form id="quiz-form">
+      <div class="quiz-question" data-answer="b">
+        <p>1. Un generatore ideale di tensione disattivato viene sostituito da:</p>
+        <label class="quiz-option"><input type="radio" name="q1" value="a"> Un circuito aperto</label>
+        <label class="quiz-option"><input type="radio" name="q1" value="b"> Un cortocircuito</label>
+        <label class="quiz-option"><input type="radio" name="q1" value="c"> Una resistenza infinita</label>
+      </div>
+
+      <div class="quiz-question" data-answer="c">
+        <p>2. Un generatore ideale di corrente disattivato viene sostituito da:</p>
+        <label class="quiz-option"><input type="radio" name="q2" value="a"> Un cortocircuito</label>
+        <label class="quiz-option"><input type="radio" name="q2" value="b"> Una resistenza nulla</label>
+        <label class="quiz-option"><input type="radio" name="q2" value="c"> Un circuito aperto</label>
+      </div>
+
+      <div class="quiz-question" data-answer="a">
+        <p>3. Quali grandezze si possono sovrapporre direttamente?</p>
+        <label class="quiz-option"><input type="radio" name="q3" value="a"> Tensioni e correnti</label>
+        <label class="quiz-option"><input type="radio" name="q3" value="b"> Potenze</label>
+        <label class="quiz-option"><input type="radio" name="q3" value="c"> Energie</label>
+      </div>
+
+      <div class="quiz-question" data-answer="b">
+        <p>4. Le resistenze del circuito, durante la disattivazione dei generatori:</p>
+        <label class="quiz-option"><input type="radio" name="q4" value="a"> Vengono eliminate</label>
+        <label class="quiz-option"><input type="radio" name="q4" value="b"> Rimangono invariate</label>
+        <label class="quiz-option"><input type="radio" name="q4" value="c"> Diventano cortocircuiti</label>
+      </div>
+
+      <div class="quiz-question" data-answer="b">
+        <p>5. Se due contributi di corrente hanno verso opposto:</p>
+        <label class="quiz-option"><input type="radio" name="q5" value="a"> Si sommano i moduli</label>
+        <label class="quiz-option"><input type="radio" name="q5" value="b"> Si sottraggono algebricamente</label>
+        <label class="quiz-option"><input type="radio" name="q5" value="c"> Si moltiplicano</label>
+      </div>
+
+      <button type="button" class="btn" onclick="gradeQuiz()">Correggi il test</button>
+      <button type="button" class="btn btn-secondary" onclick="resetQuiz()">Azzera</button>
+    </form>
+
+    <div id="quiz-result"></div>
+  </section>
+
+  <!-- 8. VALUTAZIONE E CONCLUSIONE -->
+  <section id="valutazione">
+    <h2>8. Valutazione delle attività di laboratorio &amp; Conclusione</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Indicatore di valutazione</th>
+          <th>Punteggio massimo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Comprensione del principio teorico</td>
+          <td>2</td>
+        </tr>
+        <tr>
+          <td>Realizzazione corretta del circuito su breadboard</td>
+          <td>2</td>
+        </tr>
+        <tr>
+          <td>Utilizzo corretto degli strumenti di misura (alimentatore e multimetro)</td>
+          <td>2</td>
+        </tr>
+        <tr>
+          <td>Raccolta e interpretazione dei dati sperimentali</td>
+          <td>2</td>
+        </tr>
+        <tr>
+          <td>Relazione tecnica e conclusioni</td>
+          <td>2</td>
+        </tr>
+        <tr>
+          <th>Totale</th>
+          <th>10</th>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout callout-info" style="margin-top: 1.5rem;">
+      <strong>Messaggio conclusivo per gli studenti:</strong><br/>
+      Il principio di sovrapposizione degli effetti ci permette di semplificare l'analisi di circuiti elettrici complessi, studiando separatamente l'azione di ciascun generatore e sommando successivamente i singoli contributi. La cosa importante non è soltanto imparare una formula, ma comprendere il comportamento fisico del circuito.
+    </div>
+    <p><em>Suggerimento didattico:</em> far realizzare agli studenti il circuito con due generatori chiedendo loro di prevedere i risultati prima di effettuare le misure; il confronto tra previsione, calcolo e misura rende molto più efficace l'apprendimento.</p>
+  </section>
+
+</main>
+
+<script>
+  function gradeQuiz() {
+    const questions = document.querySelectorAll('.quiz-question');
+    let score = 0;
+    let answered = 0;
+
+    questions.forEach((q, idx) => {
+      const correctVal = q.getAttribute('data-answer');
+      const options = q.querySelectorAll('.quiz-option');
+      const selected = q.querySelector('input[type="radio"]:checked');
+
+      options.forEach(opt => {
+        opt.classList.remove('correct', 'incorrect');
+        const input = opt.querySelector('input');
+        if (input.value === correctVal) {
+          opt.classList.add('correct');
+        }
+      });
+
+      if (selected) {
+        answered++;
+        if (selected.value === correctVal) {
+          score++;
+        } else {
+          selected.parentElement.classList.add('incorrect');
+        }
+      }
+    });
+
+    const resultBox = document.getElementById('quiz-result');
+    resultBox.style.display = 'block';
+    if (answered < questions.length) {
+      resultBox.style.background = '#fef3c7';
+      resultBox.style.color = '#92400e';
+      resultBox.textContent = `Hai risposto a ${answered} su ${questions.length} domande. Punteggio attuale: ${score}/5.`;
+    } else if (score === 5) {
+      resultBox.style.background = '#dcfce7';
+      resultBox.style.color = '#14532d';
+      resultBox.textContent = `Ottimo lavoro! Hai risposto correttamente a tutte le domande (${score}/5).`;
+    } else {
+      resultBox.style.background = '#eff6ff';
+      resultBox.style.color = '#1e3a8a';
+      resultBox.textContent = `Test completato: punteggio ${score}/5. Controlla le risposte evidenziate in verde.`;
+    }
+  }
+
+  function resetQuiz() {
+    document.getElementById('quiz-form').reset();
+    document.querySelectorAll('.quiz-option').forEach(opt => {
+      opt.classList.remove('correct', 'incorrect');
+    });
+    const resultBox = document.getElementById('quiz-result');
+    resultBox.style.display = 'none';
+  }
+</script>
+
+</body>
+</html>
